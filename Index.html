@@ -1,0 +1,1157 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>6 Months of Us — 30 November 2026</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cinzel, Playfair Display, Cormorant Garamond & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        regal: ['"Cinzel"', '"Playfair Display"', 'serif'],
+                        serif: ['"Cormorant Garamond"', '"Playfair Display"', 'serif'],
+                        display: ['"Playfair Display"', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        maroon: {
+                            DEFAULT: '#6B1422',
+                            dark: '#4A0E17',
+                            deep: '#32070E',
+                            soft: '#8A1C2E',
+                        },
+                        gold: {
+                            DEFAULT: '#D4AF37',
+                            light: '#F3E5AB',
+                            dark: '#A37E18',
+                        },
+                        ivory: {
+                            DEFAULT: '#FDFBF7',
+                            warm: '#F7F1E5',
+                            deep: '#EFE5D3',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Strict Box Sizing & Zero Horizontal Overflow */
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+            background-color: #FDFBF7;
+            color: #32070E;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background: radial-gradient(circle at 50% 0%, #FDFBF7 0%, #F7F1E5 65%, #EFE4D2 100%);
+            min-height: 100vh;
+        }
+
+        /* =========================================================
+           1. 3D ROYAL MAROON HARDCOVER BOOK OPENING
+        ========================================================== */
+        .book-scene {
+            perspective: 1800px;
+        }
+
+        .book-container {
+            position: relative;
+            width: 284px;
+            height: 416px;
+            transform-style: preserve-3d;
+            transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        @media (min-width: 400px) {
+            .book-container {
+                width: 306px;
+                height: 444px;
+            }
+        }
+
+        .book-cover {
+            position: absolute;
+            inset: 0;
+            transform-origin: left center;
+            transform-style: preserve-3d;
+            transition: transform 1.45s cubic-bezier(0.32, 0.04, 0.22, 1);
+            border-radius: 6px 18px 18px 6px;
+            background: linear-gradient(150deg, #7A1828 0%, #6B1422 45%, #4A0E17 100%);
+            box-shadow:
+                -6px 0 16px rgba(0, 0, 0, 0.35),
+                14px 24px 48px rgba(50, 7, 14, 0.42),
+                inset 2px 0 6px rgba(243, 229, 171, 0.22);
+            z-index: 20;
+            backface-visibility: hidden;
+        }
+
+        /* Subtle Gold Foil Shimmer Sweep */
+        .book-cover::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            background: linear-gradient(115deg, transparent 30%, rgba(243, 229, 171, 0.12) 50%, transparent 70%);
+            background-size: 200% 200%;
+            animation: foilShimmer 5s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        @keyframes foilShimmer {
+            0%, 100% { background-position: 150% 0%; }
+            50% { background-position: -50% 100%; }
+        }
+
+        .book-spine-crease {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 14px;
+            width: 2px;
+            background: linear-gradient(to right, rgba(0,0,0,0.45), rgba(212,175,55,0.45), rgba(0,0,0,0.2));
+        }
+
+        .book-inside-page {
+            position: absolute;
+            inset: 4px;
+            border-radius: 4px 15px 15px 4px;
+            background: linear-gradient(135deg, #FDFBF7 0%, #F7F1E5 100%);
+            box-shadow: inset 12px 0 26px rgba(74, 14, 23, 0.14);
+            border: 1px solid rgba(212, 175, 55, 0.5);
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            text-align: center;
+        }
+
+        .book-opened .book-cover {
+            transform: rotateY(-165deg);
+        }
+
+        /* =========================================================
+           2. PULL-TO-REVEAL SCROLL & SILK TASSEL
+        ========================================================== */
+        .scroll-roller {
+            height: 20px;
+            border-radius: 9999px;
+            background: linear-gradient(180deg, #F3E5AB 0%, #D4AF37 38%, #997412 82%, #D4AF37 100%);
+            box-shadow: 0 5px 14px rgba(50, 7, 14, 0.22), inset 0 1.5px 2px rgba(255, 255, 255, 0.75);
+            position: relative;
+        }
+
+        .scroll-roller::before,
+        .scroll-roller::after {
+            content: "";
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 14px;
+            height: 26px;
+            border-radius: 5px;
+            background: linear-gradient(180deg, #F3E5AB 0%, #B8860B 50%, #7A5404 100%);
+            box-shadow: 0 3px 6px rgba(0, 0, 0, 0.25);
+        }
+        .scroll-roller::before { left: -8px; }
+        .scroll-roller::after { right: -8px; }
+
+        .parchment-body {
+            background: linear-gradient(180deg, #EFE3CE 0%, #FDFBF7 16%, #FDFBF7 84%, #EFE3CE 100%);
+            border-left: 1px solid rgba(212, 175, 55, 0.55);
+            border-right: 1px solid rgba(212, 175, 55, 0.55);
+            box-shadow: inset 0 10px 16px -10px rgba(74, 14, 23, 0.16), inset 0 -10px 16px -10px rgba(74, 14, 23, 0.16);
+            overflow: hidden;
+            transition: max-height 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        @keyframes tasselSway {
+            0%, 100% { transform: rotate(-4deg); }
+            50% { transform: rotate(4deg); }
+        }
+        .tassel-sway {
+            transform-origin: top center;
+            animation: tasselSway 2.6s ease-in-out infinite;
+        }
+        .tassel-dragging {
+            animation: none !important;
+        }
+
+        /* =========================================================
+           3. WAX SEAL ENVELOPE & REVEAL TRANSITIONS
+        ========================================================== */
+        .wax-seal-btn {
+            background: radial-gradient(circle at 35% 30%, #9E1B30 0%, #6B1422 55%, #4A0E17 100%);
+            box-shadow:
+                0 8px 20px rgba(74, 14, 23, 0.38),
+                inset 0 2px 4px rgba(243, 229, 171, 0.45),
+                inset 0 -3px 6px rgba(25, 3, 6, 0.6);
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease;
+        }
+        .wax-seal-btn:hover {
+            transform: scale(1.06);
+        }
+        .wax-seal-btn:active {
+            transform: scale(0.95);
+        }
+
+        .letter-paper {
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+            transition: max-height 0.8s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.6s ease 0.15s;
+        }
+        .letter-paper.open {
+            max-height: 620px;
+            opacity: 1;
+        }
+
+        /* Section Scroll Fade-In */
+        .reveal-section {
+            opacity: 0;
+            transform: translateY(18px);
+            transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal-section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-maroon selection:text-ivory">
+
+    <!-- Background Music Audio Stream -->
+    <audio id="bgMusic" src="https://files.catbox.moe/8f8kpa.mp4" loop preload="auto" playsinline>
+        <source src="https://files.catbox.moe/8f8kpa.mp4" type="video/mp4">
+    </audio>
+
+    <!-- Canvas for Subtle Gold & Rose Petals -->
+    <canvas id="petal-canvas" class="fixed inset-0 pointer-events-none z-40"></canvas>
+
+    <!-- Minimal Floating Vinyl/Music Toggle Pill (Top-Right) -->
+    <button id="music-toggle" aria-label="Toggle Background Music" class="fixed top-4 right-4 z-50 hidden items-center gap-2 px-3.5 py-2 rounded-full bg-ivory/95 backdrop-blur-md border border-gold/70 shadow-md text-maroon text-[11px] font-bold tracking-widest uppercase transition active:scale-95 cursor-pointer">
+        <span id="music-icon-on" class="flex items-center gap-2">
+            <span class="w-4 h-4 rounded-full bg-maroon text-gold flex items-center justify-center animate-spin" style="animation-duration: 4s;">
+                <span class="w-1.5 h-1.5 rounded-full bg-gold-light"></span>
+            </span>
+            <span>Play</span>
+        </span>
+        <span id="music-icon-off" class="hidden items-center gap-2 text-maroon/60">
+            <span class="w-4 h-4 rounded-full border border-maroon/40 flex items-center justify-center">
+                <span class="w-1.5 h-1.5 rounded-full bg-maroon/40"></span>
+            </span>
+            <span>Pause</span>
+        </span>
+    </button>
+
+    <!-- =========================================================
+         STAGE 1: 3D MAROON HARDCOVER BOOK COVER
+    ========================================================== -->
+    <div id="book-overlay" class="fixed inset-0 z-50 flex flex-col items-center justify-center px-6 py-8 bg-gradient-to-b from-ivory via-ivory-warm to-ivory-deep transition-opacity duration-1000">
+        
+        <p class="text-[11px] uppercase tracking-[0.28em] text-maroon/80 font-bold mb-6 text-center">
+            A Private Keepsake For You
+        </p>
+
+        <!-- 3D Book Scene -->
+        <div class="book-scene cursor-pointer select-none" id="book-trigger">
+            <div class="book-container" id="book-container">
+                
+                <!-- Inside Ivory Page -->
+                <div class="book-inside-page">
+                    <div class="w-12 h-12 rounded-full border border-gold/70 flex items-center justify-center text-maroon mb-3 bg-ivory-warm">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                        </svg>
+                    </div>
+                    <p class="font-serif italic text-maroon text-2xl mb-1">183 Days Together</p>
+                    <p class="text-[10px] text-maroon/70 tracking-[0.24em] uppercase font-bold">Opening Our Story...</p>
+                </div>
+
+                <!-- Front Maroon Hardcover -->
+                <div class="book-cover p-5 flex flex-col justify-between">
+                    <div class="book-spine-crease"></div>
+
+                    <!-- Embossed Double Gold Foil Border -->
+                    <div class="relative w-full h-full border border-gold/85 rounded-r-xl rounded-l-sm p-1.5 flex flex-col justify-between">
+                        <div class="relative w-full h-full border border-gold/45 rounded-r-lg rounded-l-sm px-4 py-6 flex flex-col items-center justify-between text-center">
+                            
+                            <!-- Top Gold Corner Filigree -->
+                            <svg class="absolute top-2 left-2 w-5 h-5 text-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <path d="M2 12V2h10M2 2l6 6"/>
+                            </svg>
+                            <svg class="absolute top-2 right-2 w-5 h-5 text-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <path d="M22 12V2H12m10 0l-6 6"/>
+                            </svg>
+
+                            <!-- Regal Crest & Date -->
+                            <div class="mt-1 flex flex-col items-center w-full">
+                                <div class="w-14 h-14 rounded-full border border-gold/80 flex items-center justify-center bg-maroon-dark/75 shadow-inner relative">
+                                    <div class="absolute inset-1 rounded-full border border-dashed border-gold/45"></div>
+                                    <svg class="w-7 h-7 text-gold" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8">
+                                        <path d="M16 27.5C16 27.5 5 20.4 5 11.8C5 8.1 7.9 5.5 11.3 5.5C13.4 5.5 15.2 6.6 16 8.2C16.8 6.6 18.6 5.5 20.7 5.5C24.1 5.5 27 8.1 27 11.8C27 20.4 16 27.5 16 27.5Z"/>
+                                    </svg>
+                                </div>
+                                <span class="mt-3 text-[9.5px] tracking-[0.22em] text-gold-light uppercase font-semibold block w-full text-center">
+                                    30 NOVEMBER 2026 &bull; 183 DAYS
+                                </span>
+                            </div>
+
+                            <!-- Centered Gold Foil Title -->
+                            <div class="my-auto w-full flex flex-col items-center">
+                                <div class="w-16 h-px bg-gradient-to-r from-transparent via-gold to-transparent mb-4"></div>
+                                <h1 class="font-regal text-3xl sm:text-[34px] font-bold tracking-[0.12em] text-gold drop-shadow leading-snug text-center">
+                                    6 MONTHS<br>OF US
+                                </h1>
+                                <div class="w-16 h-px bg-gradient-to-r from-transparent via-gold to-transparent mt-4 mb-3"></div>
+                                <p class="font-serif italic text-lg text-gold-light/95 tracking-wide text-center">
+                                    Half a Year of Magic
+                                </p>
+                            </div>
+
+                            <!-- Bottom Ornament -->
+                            <div class="mb-0.5 text-[10px] tracking-[0.24em] text-gold/85 uppercase font-semibold text-center">
+                                ✦ Volume I ✦
+                            </div>
+
+                            <!-- Bottom Gold Corner Filigree -->
+                            <svg class="absolute bottom-2 left-2 w-5 h-5 text-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <path d="M2 12v10h10M2 22l6-6"/>
+                            </svg>
+                            <svg class="absolute bottom-2 right-2 w-5 h-5 text-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <path d="M22 12v10H12m10 0l-6-6"/>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Clean Glowing Pill Button -->
+        <button id="open-book-btn" class="mt-8 px-7 py-3.5 rounded-full bg-maroon hover:bg-maroon-dark text-gold-light border border-gold/80 text-xs font-bold tracking-[0.2em] uppercase shadow-[0_8px_24px_rgba(107,20,34,0.32)] active:scale-95 transition cursor-pointer flex items-center justify-center gap-2.5">
+            <span>Tap to Open Our Story</span>
+            <span class="text-gold text-sm">✦</span>
+        </button>
+    </div>
+
+    <!-- =========================================================
+         MAIN CELEBRATION CONTAINER (Strict 440px Centered Frame)
+    ========================================================== -->
+    <main id="celebration-main" class="hidden opacity-0 transition-opacity duration-1000 w-full max-w-[440px] mx-auto px-6 pb-20">
+
+        <!-- =====================================================
+             HERO HEADER & ARCHED COVER PORTRAIT
+        ====================================================== -->
+        <header class="pt-12 pb-10 text-center flex flex-col items-center">
+            <span class="inline-block px-3.5 py-1 rounded-full bg-ivory-warm border border-gold/50 text-[10px] font-bold tracking-[0.24em] text-maroon uppercase mb-5">
+                30 November 2026 &bull; 183 Days
+            </span>
+
+            <!-- Arched Frame with Cover Photo -->
+            <div class="w-full max-w-[290px] aspect-[3/4] rounded-t-full rounded-b-3xl overflow-hidden border-2 border-gold/70 shadow-[0_18px_40px_rgba(74,14,23,0.16)] bg-ivory-warm mb-7">
+                <img 
+                    src="https://i.ibb.co/jPNs3Wg6/IMG20261128124643-BURST000-COVER.jpg" 
+                    alt="6 Months of Us" 
+                    onerror="this.src='https://placehold.co/600x800/F7F1E5/6B1422?text=6+Months+of+Us'"
+                    class="w-full h-full object-cover object-center"
+                />
+            </div>
+
+            <h1 class="font-regal text-4xl font-bold tracking-[0.06em] text-maroon leading-tight text-center">
+                Six Months<br>
+                <span class="font-serif italic font-normal text-3xl text-gold-dark">&amp;</span><br>
+                Forever To Go
+            </h1>
+
+            <div class="w-20 h-px bg-gradient-to-r from-transparent via-gold to-transparent my-5"></div>
+
+            <p class="font-serif italic text-xl text-maroon/90 max-w-[310px] leading-relaxed text-center">
+                “Every single day with you has quietly become my favorite chapter.”
+            </p>
+        </header>
+
+        <!-- =====================================================
+             STAGE 2: PULL-TO-REVEAL SILK TASSEL SCROLL & COUNTER
+        ====================================================== -->
+        <section class="reveal-section py-10 text-center border-t border-gold/30">
+            <p class="text-[10px] font-bold tracking-[0.26em] text-gold-dark uppercase mb-1.5">
+                Our Milestone Proclamation
+            </p>
+            <h2 class="font-regal text-2xl font-bold tracking-wider text-maroon mb-7">
+                The Royal Scroll
+            </h2>
+
+            <!-- Golden Scroll & Silk Tassel -->
+            <div class="w-full max-w-[320px] mx-auto select-none">
+                <div class="scroll-roller z-20"></div>
+
+                <!-- Parchment Body (Starts rolled up to 76px) -->
+                <div id="parchment-body" style="max-height: 76px;" class="parchment-body mx-2.5 px-5 text-center">
+                    <div class="py-7 flex flex-col items-center">
+                        <span class="text-[10px] font-bold tracking-[0.26em] text-maroon/75 uppercase mb-1">
+                            Monday
+                        </span>
+                        <div class="font-display text-5xl font-bold text-maroon leading-none my-1">
+                            30
+                        </div>
+                        <div class="font-serif italic text-2xl text-gold-dark font-semibold">
+                            November 2026
+                        </div>
+                        <div class="w-14 h-px bg-gold/65 my-3.5"></div>
+                        <p class="font-serif italic text-lg font-medium text-maroon leading-snug text-center">
+                            Six Months of Laughter, Late-Night Talks &amp; Endless Love
+                        </p>
+                    </div>
+                </div>
+
+                <div class="scroll-roller z-20"></div>
+
+                <!-- Interactive Silk Tassel Handle -->
+                <div id="tassel-handle" class="mx-auto w-44 flex flex-col items-center cursor-grab active:cursor-grabbing touch-none pt-0.5">
+                    <div id="tassel-cord" class="w-0.5 h-6 bg-gradient-to-b from-gold-dark to-gold transition-all duration-150"></div>
+                    
+                    <div id="tassel-bob" class="tassel-sway flex flex-col items-center">
+                        <div class="w-4 h-4 rounded-full bg-gradient-to-br from-gold-light via-gold to-gold-dark border border-maroon/30 shadow"></div>
+                        <div class="w-6 h-10 -mt-0.5 rounded-b-lg bg-gradient-to-b from-maroon via-maroon-dark to-maroon-deep shadow-md flex justify-around px-1 pt-2 overflow-hidden">
+                            <span class="w-px h-full bg-gold/65"></span>
+                            <span class="w-px h-full bg-gold-light/45"></span>
+                            <span class="w-px h-full bg-gold/65"></span>
+                        </div>
+                    </div>
+
+                    <span id="tassel-hint" class="mt-2.5 text-[10px] font-bold tracking-[0.16em] text-maroon uppercase bg-ivory border border-gold/60 px-3.5 py-1.5 rounded-full shadow-sm text-center">
+                        Pull or Tap Tassel to Unroll
+                    </span>
+                </div>
+            </div>
+
+            <!-- Live Relationship Counter (Aligned 4-Box Grid) -->
+            <div class="mt-10">
+                <p id="counter-label" class="text-[11px] font-bold tracking-[0.2em] text-maroon/80 uppercase mb-4">
+                    Live Time Together (Since 31 May 2026)
+                </p>
+
+                <div class="grid grid-cols-4 gap-2.5 w-full">
+                    <div class="bg-ivory border border-gold/55 rounded-2xl py-3.5 px-1 shadow-sm flex flex-col items-center justify-center">
+                        <span id="cnt-days" class="font-display text-xl sm:text-2xl font-bold text-maroon leading-none">183</span>
+                        <span class="mt-1.5 text-[9px] font-bold tracking-[0.16em] text-maroon/65 uppercase">Days</span>
+                    </div>
+                    <div class="bg-ivory border border-gold/55 rounded-2xl py-3.5 px-1 shadow-sm flex flex-col items-center justify-center">
+                        <span id="cnt-hours" class="font-display text-xl sm:text-2xl font-bold text-maroon leading-none">4392</span>
+                        <span class="mt-1.5 text-[9px] font-bold tracking-[0.16em] text-maroon/65 uppercase">Hours</span>
+                    </div>
+                    <div class="bg-ivory border border-gold/55 rounded-2xl py-3.5 px-1 shadow-sm flex flex-col items-center justify-center">
+                        <span id="cnt-mins" class="font-display text-xl sm:text-2xl font-bold text-maroon leading-none">00</span>
+                        <span class="mt-1.5 text-[9px] font-bold tracking-[0.16em] text-maroon/65 uppercase">Minutes</span>
+                    </div>
+                    <div class="bg-ivory border border-gold/55 rounded-2xl py-3.5 px-1 shadow-sm flex flex-col items-center justify-center">
+                        <span id="cnt-secs" class="font-display text-xl sm:text-2xl font-bold text-maroon leading-none">00</span>
+                        <span class="mt-1.5 text-[9px] font-bold tracking-[0.16em] text-maroon/65 uppercase">Seconds</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             STAGE 3: 6-MONTH CHAPTER CARDS (TABBED + SWIPEABLE)
+        ====================================================== -->
+        <section class="reveal-section py-10 text-center border-t border-gold/30">
+            <p class="text-[10px] font-bold tracking-[0.26em] text-gold-dark uppercase mb-1.5">
+                Six Months In Six Chapters
+            </p>
+            <h2 class="font-regal text-2xl font-bold tracking-wider text-maroon mb-6">
+                Our Journey
+            </h2>
+
+            <!-- Crisp Pill Selector M1 - M6 -->
+            <div id="chapter-tabs" class="grid grid-cols-6 gap-1.5 mb-5">
+                <button data-idx="0" class="chapter-tab py-2 rounded-full text-[11px] font-bold tracking-wider uppercase transition cursor-pointer bg-maroon text-gold-light border border-gold">M1</button>
+                <button data-idx="1" class="chapter-tab py-2 rounded-full text-[11px] font-bold tracking-wider uppercase transition cursor-pointer bg-ivory text-maroon border border-gold/45">M2</button>
+                <button data-idx="2" class="chapter-tab py-2 rounded-full text-[11px] font-bold tracking-wider uppercase transition cursor-pointer bg-ivory text-maroon border border-gold/45">M3</button>
+                <button data-idx="3" class="chapter-tab py-2 rounded-full text-[11px] font-bold tracking-wider uppercase transition cursor-pointer bg-ivory text-maroon border border-gold/45">M4</button>
+                <button data-idx="4" class="chapter-tab py-2 rounded-full text-[11px] font-bold tracking-wider uppercase transition cursor-pointer bg-ivory text-maroon border border-gold/45">M5</button>
+                <button data-idx="5" class="chapter-tab py-2 rounded-full text-[11px] font-bold tracking-wider uppercase transition cursor-pointer bg-ivory text-maroon border border-gold/45">M6</button>
+            </div>
+
+            <!-- Active Chapter Display Card (Touch Swipeable + Arrow Buttons) -->
+            <div id="chapter-card-touch" class="relative rounded-3xl bg-ivory border border-gold/65 p-7 shadow-[0_12px_32px_rgba(74,14,23,0.08)] text-center transition-all duration-300 select-none">
+                <span id="chap-badge" class="inline-block text-[10px] font-bold tracking-[0.24em] text-gold-dark uppercase mb-2">
+                    Chapter 01 &bull; Month 1
+                </span>
+                <h3 id="chap-title" class="font-regal text-2xl font-bold text-maroon mb-2">
+                    The Spark
+                </h3>
+                <div class="w-12 h-px bg-gold/60 mx-auto my-3"></div>
+                <p id="chap-quote" class="font-serif italic text-xl text-maroon/90 leading-relaxed mb-4">
+                    “The moment everything changed and my days suddenly had a favorite reason to smile.”
+                </p>
+                <span id="chap-tag" class="inline-block px-3.5 py-1 rounded-full bg-ivory-warm border border-gold/40 text-[10px] font-bold tracking-[0.16em] text-maroon uppercase">
+                    First Hello &amp; Instant Chemistry
+                </span>
+
+                <!-- Clean Prev / Next Controls -->
+                <div class="mt-6 pt-4 border-t border-gold/25 flex items-center justify-between">
+                    <button id="prev-chap-btn" class="px-3.5 py-1.5 rounded-full text-[11px] font-bold tracking-wider uppercase text-maroon hover:bg-ivory-warm border border-gold/40 transition active:scale-95 cursor-pointer">
+                        &larr; Prev
+                    </button>
+                    <span id="chap-counter" class="text-[11px] font-bold tracking-widest text-maroon/60">
+                        1 / 6
+                    </span>
+                    <button id="next-chap-btn" class="px-3.5 py-1.5 rounded-full text-[11px] font-bold tracking-wider uppercase text-maroon hover:bg-ivory-warm border border-gold/40 transition active:scale-95 cursor-pointer">
+                        Next &rarr;
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             STAGE 4: CURATED "OUR STORY" POLAROID GALLERY (7 PHOTOS)
+        ====================================================== -->
+        <section class="reveal-section py-10 text-center border-t border-gold/30">
+            <p class="text-[10px] font-bold tracking-[0.26em] text-gold-dark uppercase mb-1.5">
+                Captured Memories
+            </p>
+            <h2 class="font-regal text-2xl font-bold tracking-wider text-maroon mb-2">
+                Our Story
+            </h2>
+            <p class="font-serif italic text-base text-maroon/75 mb-7">
+                Tap any frame to view full screen
+            </p>
+
+            <!-- 2-Column Polaroid Grid for First 6 Photos -->
+            <div id="polaroid-grid" class="grid grid-cols-2 gap-3.5"></div>
+
+            <!-- Centered 7th Hero Polaroid Card -->
+            <div id="polaroid-hero-slot" class="mt-4 flex justify-center"></div>
+        </section>
+
+        <!-- =====================================================
+             STAGE 5: WAX-SEALED SECRET LOVE LETTER & COUPON PASS
+        ====================================================== -->
+        <section class="reveal-section py-10 text-center border-t border-gold/30">
+            <p class="text-[10px] font-bold tracking-[0.26em] text-gold-dark uppercase mb-1.5">
+                For Your Eyes Only
+            </p>
+            <h2 class="font-regal text-2xl font-bold tracking-wider text-maroon mb-7">
+                A Letter For You
+            </h2>
+
+            <!-- Royal Ivory Envelope with 3D Crimson & Gold Wax Seal -->
+            <div class="rounded-3xl bg-ivory-warm border border-gold/70 p-6 shadow-[0_14px_34px_rgba(74,14,23,0.1)] relative overflow-hidden">
+                
+                <!-- Sealed State Header -->
+                <div id="envelope-seal-area" class="py-4 flex flex-col items-center">
+                    <p class="font-serif italic text-lg text-maroon/85 mb-5">
+                        Sealed with love on our 6-month milestone
+                    </p>
+
+                    <button id="wax-seal-btn" aria-label="Break Wax Seal to Read Letter" class="wax-seal-btn w-20 h-20 rounded-full border-2 border-gold flex items-center justify-center text-gold cursor-pointer relative">
+                        <div class="w-14 h-14 rounded-full border border-gold/60 flex items-center justify-center">
+                            <svg class="w-7 h-7" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                            </svg>
+                        </div>
+                    </button>
+
+                    <span class="mt-4 text-[10px] font-bold tracking-[0.22em] text-maroon uppercase">
+                        Tap Wax Seal to Read My Letter
+                    </span>
+                </div>
+
+                <!-- Unfolded Love Letter Paper -->
+                <div id="letter-paper" class="letter-paper text-center">
+                    <div class="bg-ivory rounded-2xl border border-gold/55 p-6 shadow-inner">
+                        <span class="text-[10px] font-bold tracking-[0.24em] text-gold-dark uppercase block mb-2">
+                            30 November 2026
+                        </span>
+                        <h3 class="font-serif italic text-2xl font-semibold text-maroon mb-4">
+                            Happy 6 Months, My Love
+                        </h3>
+                        <div class="w-12 h-px bg-gold/60 mx-auto mb-4"></div>
+                        <p class="font-serif text-lg text-maroon/95 leading-relaxed mb-4">
+                            Six months ago, you walked into my life and turned ordinary days into my favorite memories. From our endless late-night talks to the smallest laughs we share, every moment with you feels effortless and real.
+                        </p>
+                        <p class="font-serif text-lg text-maroon/95 leading-relaxed mb-5">
+                            Thank you for being my peace, my happiness, and my favorite person. 183 days down—and I can’t wait for every single chapter ahead of us.
+                        </p>
+                        <p class="font-serif italic text-xl font-bold text-maroon">
+                            Forever Yours ♥
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Secret Coupon / Next Date Pass Surprise -->
+            <div class="mt-8 rounded-3xl bg-gradient-to-b from-maroon via-maroon-dark to-maroon-deep p-2 shadow-xl">
+                <div class="rounded-2xl border border-dashed border-gold/80 p-6 text-center text-ivory">
+                    <span class="inline-block px-3 py-0.5 rounded-full bg-gold/15 border border-gold/50 text-[9.5px] font-bold tracking-[0.24em] text-gold-light uppercase mb-3">
+                        Official Anniversary Pass
+                    </span>
+
+                    <h3 class="font-regal text-xl font-bold tracking-wider text-gold mb-2">
+                        One Full Surprise Date
+                    </h3>
+
+                    <p class="font-serif italic text-lg text-ivory/95 leading-snug mb-5">
+                        “Redeemable Anytime: One Full Surprise Date + Your Favorite Treat — Valid Forever”
+                    </p>
+
+                    <button id="claim-pass-btn" class="w-full py-3.5 px-5 rounded-full bg-gold hover:bg-gold-light text-maroon-deep text-xs font-bold tracking-[0.2em] uppercase shadow-md active:scale-95 transition cursor-pointer">
+                        Tap to Claim Your Date Pass ✦
+                    </button>
+
+                    <p id="pass-claimed-msg" class="hidden mt-3 text-[11px] font-bold tracking-[0.16em] text-gold-light uppercase">
+                        ✓ Pass Claimed! Screenshot &amp; Send Anytime ♥
+                    </p>
+                </div>
+            </div>
+
+            <!-- WhatsApp Reply & Replay Footer Actions -->
+            <div class="mt-8 flex flex-col gap-3">
+                <a href="https://wa.me/?text=Happy%206%20Months%20Baby!%20%E2%9D%A4%EF%B8%8F%20I%20just%20opened%20our%20surprise%20book%20and%20claimed%20my%20Date%20Pass!" target="_blank" rel="noopener noreferrer" class="w-full py-3.5 px-5 rounded-full bg-maroon hover:bg-maroon-dark text-gold-light border border-gold/70 text-xs font-bold tracking-[0.18em] uppercase shadow-md flex items-center justify-center gap-2 active:scale-95 transition">
+                    <span>Send Love Reply on WhatsApp</span>
+                    <span>♥</span>
+                </a>
+
+                <button id="replay-btn" class="w-full py-3 px-5 rounded-full bg-ivory border border-gold/60 text-maroon text-[11px] font-bold tracking-[0.18em] uppercase hover:bg-ivory-warm active:scale-95 transition cursor-pointer">
+                    Replay Surprise From Beginning
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <!-- =========================================================
+         FULL-SCREEN LIGHTBOX MODAL (WITH PREV / NEXT CONTROLS)
+    ========================================================== -->
+    <div id="photo-lightbox" class="fixed inset-0 z-50 hidden flex-col items-center justify-center bg-black/92 backdrop-blur-md p-5">
+        <button id="close-lightbox" aria-label="Close Lightbox" class="absolute top-5 right-5 w-10 h-10 rounded-full bg-white/15 text-ivory flex items-center justify-center hover:bg-maroon transition cursor-pointer">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+            </svg>
+        </button>
+
+        <div class="w-full max-w-[380px] flex flex-col items-center text-center">
+            <img id="lightbox-img" src="" alt="Our Memory" class="max-h-[68vh] w-auto rounded-2xl border-2 border-gold/65 shadow-2xl object-contain"/>
+            <p id="lightbox-caption" class="mt-4 font-serif italic text-2xl text-gold-light"></p>
+            <span id="lightbox-index" class="mt-1 text-[10px] font-bold tracking-[0.24em] text-white/60 uppercase">1 / 7</span>
+
+            <div class="mt-5 flex items-center justify-center gap-4">
+                <button id="lb-prev" class="px-5 py-2 rounded-full bg-white/15 text-ivory text-xs font-bold tracking-widest uppercase hover:bg-maroon transition cursor-pointer">
+                    &larr; Prev
+                </button>
+                <button id="lb-next" class="px-5 py-2 rounded-full bg-white/15 text-ivory text-xs font-bold tracking-widest uppercase hover:bg-maroon transition cursor-pointer">
+                    Next &rarr;
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Clean Toast Notification -->
+    <div id="toast-msg" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 rounded-full bg-maroon text-gold-light border border-gold/70 text-xs font-bold tracking-wider uppercase shadow-xl opacity-0 pointer-events-none transition-opacity duration-300 text-center whitespace-nowrap">
+        Celebration!
+    </div>
+
+    <!-- =========================================================
+         INTERACTIVE JAVASCRIPT ENGINE
+    ========================================================== -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // 1. Curated 7 Memories Data
+            const photos = [
+                {
+                    url: "https://i.ibb.co/G4XVb23V/IMG-20260820-WA0055.jpg",
+                    caption: "Where Every Smile Began"
+                },
+                {
+                    url: "https://i.ibb.co/9mrhs42s/IMG-20260805-WA0034.jpg",
+                    caption: "Golden Moments Together"
+                },
+                {
+                    url: "https://i.ibb.co/QjdzB82S/IMG-20260820-WA0013.jpg",
+                    caption: "Unfiltered Happiness"
+                },
+                {
+                    url: "https://i.ibb.co/5W4nX9WL/IMG-20260820-WA0063.jpg",
+                    caption: "My Favorite View"
+                },
+                {
+                    url: "https://i.ibb.co/KjHf54zv/IMG-20261014-WA0015.jpg",
+                    caption: "Through Every Season"
+                },
+                {
+                    url: "https://i.ibb.co/jPNs3Wg6/IMG20261128124643-BURST000-COVER.jpg",
+                    caption: "Forever My Person"
+                },
+                {
+                    url: "https://i.ibb.co/VY0d5YXS/IMG-20261124-WA0030.jpg",
+                    caption: "6 Months & Counting..."
+                }
+            ];
+
+            // 2. 6-Month Chapters Data
+            const chapters = [
+                {
+                    badge: "Chapter 01 • Month 1",
+                    title: "The Spark",
+                    quote: "“The moment everything changed and my days suddenly had a favorite reason to smile.”",
+                    tag: "First Hello & Instant Chemistry"
+                },
+                {
+                    badge: "Chapter 02 • Month 2",
+                    title: "Late Night Talks",
+                    quote: "“Hours slipped away like minutes while sharing our dreams, playlists, and endless laughs.”",
+                    tag: "2 AM Calls & Favorite Songs"
+                },
+                {
+                    badge: "Chapter 03 • Month 3",
+                    title: "Little Adventures",
+                    quote: "“Turning ordinary outings and random plans into stories I never want to forget.”",
+                    tag: "Spontaneous Days Together"
+                },
+                {
+                    badge: "Chapter 04 • Month 4",
+                    title: "Deeper Bond",
+                    quote: "“Finding comfort in silence and knowing I always have my safest place right beside me.”",
+                    tag: "Trust, Peace & Understanding"
+                },
+                {
+                    badge: "Chapter 05 • Month 5",
+                    title: "Unstoppable Us",
+                    quote: "“Standing side by side through every high and low, growing stronger with every week.”",
+                    tag: "Better Together Every Day"
+                },
+                {
+                    badge: "Chapter 06 • Month 6",
+                    title: "Today & Forever",
+                    quote: "“183 days of loving you—and this is still only the beginning of our story.”",
+                    tag: "30 November 2026 • Half a Year"
+                }
+            ];
+
+            // Toast Helper
+            const toastEl = document.getElementById('toast-msg');
+            let toastTimer = null;
+            function showToast(text) {
+                toastEl.textContent = text;
+                toastEl.classList.remove('opacity-0');
+                clearTimeout(toastTimer);
+                toastTimer = setTimeout(() => toastEl.classList.add('opacity-0'), 2600);
+            }
+
+            // 3. Audio & 3D Book Opening Logic
+            const bgMusic = document.getElementById('bgMusic');
+            const bookOverlay = document.getElementById('book-overlay');
+            const bookContainer = document.getElementById('book-container');
+            const bookTrigger = document.getElementById('book-trigger');
+            const openBookBtn = document.getElementById('open-book-btn');
+            const celebrationMain = document.getElementById('celebration-main');
+            const musicToggle = document.getElementById('music-toggle');
+            const musicIconOn = document.getElementById('music-icon-on');
+            const musicIconOff = document.getElementById('music-icon-off');
+
+            let isBookOpen = false;
+            let isPlaying = false;
+
+            function updateMusicUI(playing) {
+                isPlaying = playing;
+                if (playing) {
+                    musicIconOn.classList.remove('hidden');
+                    musicIconOn.classList.add('flex');
+                    musicIconOff.classList.add('hidden');
+                    musicIconOff.classList.remove('flex');
+                } else {
+                    musicIconOn.classList.add('hidden');
+                    musicIconOn.classList.remove('flex');
+                    musicIconOff.classList.remove('hidden');
+                    musicIconOff.classList.add('flex');
+                }
+            }
+
+            function playAudio() {
+                bgMusic.volume = 0.9;
+                const promise = bgMusic.play();
+                if (promise !== undefined) {
+                    promise.then(() => updateMusicUI(true)).catch(() => updateMusicUI(false));
+                }
+            }
+
+            function handleOpenBook() {
+                if (isBookOpen) return;
+                isBookOpen = true;
+
+                playAudio();
+                bookContainer.classList.add('book-opened');
+                openBookBtn.style.opacity = '0';
+
+                spawnCelebrationBurst(window.innerWidth / 2, window.innerHeight / 2, 48);
+
+                setTimeout(() => {
+                    bookOverlay.classList.add('opacity-0', 'pointer-events-none');
+                    celebrationMain.classList.remove('hidden');
+                    musicToggle.classList.remove('hidden');
+                    musicToggle.classList.add('flex');
+                    requestAnimationFrame(() => celebrationMain.classList.remove('opacity-0'));
+                }, 1150);
+
+                setTimeout(() => {
+                    bookOverlay.style.display = 'none';
+                }, 2150);
+            }
+
+            bookTrigger.addEventListener('click', handleOpenBook);
+            openBookBtn.addEventListener('click', handleOpenBook);
+
+            musicToggle.addEventListener('click', () => {
+                if (isPlaying) {
+                    bgMusic.pause();
+                    updateMusicUI(false);
+                } else {
+                    playAudio();
+                }
+            });
+
+            // 4. Pull-to-Reveal Silk Tassel Scroll
+            const parchmentBody = document.getElementById('parchment-body');
+            const tasselHandle = document.getElementById('tassel-handle');
+            const tasselBob = document.getElementById('tassel-bob');
+            const tasselCord = document.getElementById('tassel-cord');
+            const tasselHint = document.getElementById('tassel-hint');
+
+            let isUnrolled = false;
+            let dragging = false;
+            let dragStartY = 0;
+            const collapsedH = 76;
+            const expandedH = 265;
+
+            function unrollScroll() {
+                if (isUnrolled) return;
+                isUnrolled = true;
+                parchmentBody.style.maxHeight = expandedH + 'px';
+                tasselCord.style.height = '18px';
+                tasselHint.textContent = '30 November 2026 • Unrolled ✦';
+                const rect = parchmentBody.getBoundingClientRect();
+                spawnCelebrationBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 50);
+            }
+
+            tasselHandle.addEventListener('click', () => {
+                if (!isUnrolled) unrollScroll();
+            });
+
+            function startDrag(y) {
+                if (isUnrolled) return;
+                dragging = true;
+                dragStartY = y;
+                tasselBob.classList.add('tassel-dragging');
+                parchmentBody.style.transition = 'none';
+            }
+
+            function moveDrag(y) {
+                if (!dragging || isUnrolled) return;
+                const dy = Math.max(0, y - dragStartY);
+                parchmentBody.style.maxHeight = Math.min(expandedH, collapsedH + dy * 1.4) + 'px';
+                tasselCord.style.height = Math.min(44, 24 + dy * 0.25) + 'px';
+
+                if (dy > 55) {
+                    dragging = false;
+                    tasselBob.classList.remove('tassel-dragging');
+                    parchmentBody.style.transition = 'max-height 0.65s cubic-bezier(0.22, 1, 0.36, 1)';
+                    unrollScroll();
+                }
+            }
+
+            function endDrag() {
+                if (!dragging) return;
+                dragging = false;
+                tasselBob.classList.remove('tassel-dragging');
+                parchmentBody.style.transition = 'max-height 0.65s cubic-bezier(0.22, 1, 0.36, 1)';
+                if (!isUnrolled) {
+                    parchmentBody.style.maxHeight = collapsedH + 'px';
+                    tasselCord.style.height = '24px';
+                }
+            }
+
+            tasselHandle.addEventListener('touchstart', (e) => startDrag(e.touches[0].clientY), { passive: true });
+            window.addEventListener('touchmove', (e) => moveDrag(e.touches[0].clientY), { passive: true });
+            window.addEventListener('touchend', endDrag);
+
+            tasselHandle.addEventListener('mousedown', (e) => startDrag(e.clientY));
+            window.addEventListener('mousemove', (e) => moveDrag(e.clientY));
+            window.addEventListener('mouseup', endDrag);
+
+            // 5. Live Relationship Counter (Since May 31, 2026 -> 183+ Days on Nov 30, 2026)
+            const relationshipStart = new Date('2026-05-31T00:00:00').getTime();
+            const cntDays = document.getElementById('cnt-days');
+            const cntHours = document.getElementById('cnt-hours');
+            const cntMins = document.getElementById('cnt-mins');
+            const cntSecs = document.getElementById('cnt-secs');
+
+            function updateLiveRelationshipCounter() {
+                const now = Date.now();
+                const elapsed = Math.max(0, now - relationshipStart);
+                const totalDays = Math.floor(elapsed / (1000 * 60 * 60 * 24));
+                const totalHours = Math.floor(elapsed / (1000 * 60 * 60));
+                const mins = Math.floor((elapsed / (1000 * 60)) % 60);
+                const secs = Math.floor((elapsed / 1000) % 60);
+
+                cntDays.textContent = String(totalDays);
+                cntHours.textContent = String(totalHours);
+                cntMins.textContent = String(mins).padStart(2, '0');
+                cntSecs.textContent = String(secs).padStart(2, '0');
+            }
+            updateLiveRelationshipCounter();
+            setInterval(updateLiveRelationshipCounter, 1000);
+
+            // 6. 6-Month Chapter Tabs & Swipeable Card
+            let activeChapterIdx = 0;
+            const chapterTabs = document.querySelectorAll('.chapter-tab');
+            const chapBadge = document.getElementById('chap-badge');
+            const chapTitle = document.getElementById('chap-title');
+            const chapQuote = document.getElementById('chap-quote');
+            const chapTag = document.getElementById('chap-tag');
+            const chapCounter = document.getElementById('chap-counter');
+            const chapterCardTouch = document.getElementById('chapter-card-touch');
+
+            function renderChapter(idx) {
+                activeChapterIdx = (idx + chapters.length) % chapters.length;
+                const data = chapters[activeChapterIdx];
+
+                chapBadge.textContent = data.badge;
+                chapTitle.textContent = data.title;
+                chapQuote.textContent = data.quote;
+                chapTag.textContent = data.tag;
+                chapCounter.textContent = `${activeChapterIdx + 1} / 6`;
+
+                chapterTabs.forEach((btn, i) => {
+                    if (i === activeChapterIdx) {
+                        btn.className = 'chapter-tab py-2 rounded-full text-[11px] font-bold tracking-wider uppercase transition cursor-pointer bg-maroon text-gold-light border border-gold shadow-sm';
+                    } else {
+                        btn.className = 'chapter-tab py-2 rounded-full text-[11px] font-bold tracking-wider uppercase transition cursor-pointer bg-ivory text-maroon border border-gold/45';
+                    }
+                });
+            }
+
+            chapterTabs.forEach((btn) => {
+                btn.addEventListener('click', () => renderChapter(Number(btn.dataset.idx)));
+            });
+
+            document.getElementById('prev-chap-btn').addEventListener('click', () => renderChapter(activeChapterIdx - 1));
+            document.getElementById('next-chap-btn').addEventListener('click', () => renderChapter(activeChapterIdx + 1));
+
+            // Touch swipe on chapter card
+            let swipeStartX = 0;
+            chapterCardTouch.addEventListener('touchstart', (e) => {
+                swipeStartX = e.touches[0].clientX;
+            }, { passive: true });
+            chapterCardTouch.addEventListener('touchend', (e) => {
+                const diffX = e.changedTouches[0].clientX - swipeStartX;
+                if (Math.abs(diffX) > 42) {
+                    renderChapter(diffX < 0 ? activeChapterIdx + 1 : activeChapterIdx - 1);
+                }
+            }, { passive: true });
+
+            // 7. Curated 2-Column Polaroid Gallery + Centered 7th Hero Frame + Lightbox
+            const polaroidGrid = document.getElementById('polaroid-grid');
+            const polaroidHeroSlot = document.getElementById('polaroid-hero-slot');
+            const lightbox = document.getElementById('photo-lightbox');
+            const lightboxImg = document.getElementById('lightbox-img');
+            const lightboxCaption = document.getElementById('lightbox-caption');
+            const lightboxIndex = document.getElementById('lightbox-index');
+            let currentLightboxIdx = 0;
+
+            function openLightbox(idx) {
+                currentLightboxIdx = (idx + photos.length) % photos.length;
+                lightboxImg.src = photos[currentLightboxIdx].url;
+                lightboxCaption.textContent = photos[currentLightboxIdx].caption;
+                lightboxIndex.textContent = `${currentLightboxIdx + 1} / ${photos.length}`;
+                lightbox.classList.remove('hidden');
+                lightbox.classList.add('flex');
+            }
+
+            photos.forEach((photo, idx) => {
+                const card = document.createElement('div');
+                const isLastHero = idx === 6;
+                card.className = isLastHero
+                    ? 'w-full max-w-[230px] bg-ivory p-2.5 pb-3.5 rounded-2xl border border-gold/65 shadow-md cursor-pointer group transition hover:-translate-y-1'
+                    : 'w-full bg-ivory p-2 pb-3 rounded-2xl border border-gold/55 shadow-sm cursor-pointer group transition hover:-translate-y-1';
+
+                card.innerHTML = `
+                    <div class="w-full aspect-[4/5] rounded-xl overflow-hidden bg-ivory-warm mb-2.5">
+                        <img src="${photo.url}" alt="${photo.caption}" onerror="this.src='https://placehold.co/500x625/F7F1E5/6B1422?text=Memory+${idx+1}'" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"/>
+                    </div>
+                    <p class="font-serif italic text-sm font-semibold text-maroon leading-snug px-1 text-center">
+                        ${photo.caption}
+                    </p>
+                `;
+                card.addEventListener('click', () => openLightbox(idx));
+
+                if (isLastHero) {
+                    polaroidHeroSlot.appendChild(card);
+                } else {
+                    polaroidGrid.appendChild(card);
+                }
+            });
+
+            document.getElementById('close-lightbox').addEventListener('click', () => {
+                lightbox.classList.add('hidden');
+                lightbox.classList.remove('flex');
+            });
+            lightbox.addEventListener('click', (e) => {
+                if (e.target === lightbox) {
+                    lightbox.classList.add('hidden');
+                    lightbox.classList.remove('flex');
+                }
+            });
+            document.getElementById('lb-prev').addEventListener('click', (e) => {
+                e.stopPropagation();
+                openLightbox(currentLightboxIdx - 1);
+            });
+            document.getElementById('lb-next').addEventListener('click', (e) => {
+                e.stopPropagation();
+                openLightbox(currentLightboxIdx + 1);
+            });
+
+            // 8. Wax-Sealed Love Letter & Date Pass Surprise
+            const waxSealBtn = document.getElementById('wax-seal-btn');
+            const envelopeSealArea = document.getElementById('envelope-seal-area');
+            const letterPaper = document.getElementById('letter-paper');
+            let isLetterOpen = false;
+
+            waxSealBtn.addEventListener('click', () => {
+                if (isLetterOpen) return;
+                isLetterOpen = true;
+
+                const rect = waxSealBtn.getBoundingClientRect();
+                spawnCelebrationBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 55);
+
+                envelopeSealArea.style.display = 'none';
+                letterPaper.classList.add('open');
+                showToast('Love Letter Unsealed ♥');
+            });
+
+            const claimPassBtn = document.getElementById('claim-pass-btn');
+            const passClaimedMsg = document.getElementById('pass-claimed-msg');
+
+            claimPassBtn.addEventListener('click', () => {
+                const rect = claimPassBtn.getBoundingClientRect();
+                spawnCelebrationBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 75);
+                claimPassBtn.textContent = 'Date Pass Unlocked ♥';
+                passClaimedMsg.classList.remove('hidden');
+                showToast('Surprise Date Pass Claimed! ✦');
+            });
+
+            // Replay Button
+            document.getElementById('replay-btn').addEventListener('click', () => {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+                bgMusic.currentTime = 0;
+                playAudio();
+                spawnCelebrationBurst(window.innerWidth / 2, window.innerHeight * 0.35, 65);
+                showToast('Replaying Our 6-Month Story ♥');
+            });
+
+            // 9. Scroll Reveal Observer
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) entry.target.classList.add('visible');
+                });
+            }, { threshold: 0.12 });
+            document.querySelectorAll('.reveal-section').forEach(el => observer.observe(el));
+
+            // 10. Gold & Rose Petal Particle Engine
+            const canvas = document.getElementById('petal-canvas');
+            const ctx = canvas.getContext('2d');
+            let particles = [];
+
+            function resizeCanvas() {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            }
+            window.addEventListener('resize', resizeCanvas);
+            resizeCanvas();
+
+            class Petal {
+                constructor(x, y, burst = false) {
+                    this.x = x !== undefined ? x : Math.random() * canvas.width;
+                    this.y = y !== undefined ? y : -15;
+                    this.burst = burst;
+                    this.size = burst ? (Math.random() * 6 + 4.5) : (Math.random() * 5 + 3.5);
+                    this.vx = burst ? (Math.random() * 10 - 5) : (Math.random() * 0.7 - 0.35);
+                    this.vy = burst ? (Math.random() * -8 - 2) : (Math.random() * 1 + 0.45);
+                    this.gravity = burst ? 0.16 : 0;
+                    this.angle = Math.random() * Math.PI * 2;
+                    this.spin = (Math.random() - 0.5) * 0.05;
+                    this.alpha = burst ? 1 : (Math.random() * 0.4 + 0.22);
+                    const palette = ['#D4AF37', '#F3E5AB', '#E8B4B8', '#6B1422'];
+                    this.color = burst
+                        ? palette[Math.floor(Math.random() * palette.length)]
+                        : palette[Math.floor(Math.random() * 3)];
+                }
+
+                update() {
+                    this.x += this.vx + (!this.burst ? Math.sin(this.angle) * 0.3 : 0);
+                    this.y += this.vy;
+                    this.vy += this.gravity;
+                    this.angle += this.spin;
+                    if (this.burst) this.alpha -= 0.012;
+                }
+
+                draw() {
+                    if (this.alpha <= 0) return;
+                    ctx.save();
+                    ctx.globalAlpha = Math.max(0, this.alpha);
+                    ctx.translate(this.x, this.y);
+                    ctx.rotate(this.angle);
+                    ctx.fillStyle = this.color;
+                    ctx.beginPath();
+                    ctx.ellipse(0, 0, this.size, this.size * 0.55, 0, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.restore();
+                }
+            }
+
+            function spawnCelebrationBurst(x, y, count = 45) {
+                for (let i = 0; i < count; i++) {
+                    particles.push(new Petal(x, y, true));
+                }
+            }
+
+            function loopParticles() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                if (particles.filter(p => !p.burst).length < 18 && Math.random() < 0.04) {
+                    particles.push(new Petal());
+                }
+                for (let i = particles.length - 1; i >= 0; i--) {
+                    particles[i].update();
+                    particles[i].draw();
+                    if (particles[i].alpha <= 0 || particles[i].y > canvas.height + 20) {
+                        particles.splice(i, 1);
+                    }
+                }
+                requestAnimationFrame(loopParticles);
+            }
+            loopParticles();
+        });
+    </script>
+</body>
+</html>
+```
